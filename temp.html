@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Temperature Converter</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-r from-blue-400 to-indigo-500 flex items-center justify-center min-h-screen">
+
+  <div class="bg-white p-8 rounded-2xl shadow-xl w-80 text-center">
+    
+    <h1 class="text-2xl font-bold mb-4 text-gray-700">
+      🌡 Temperature Converter
+    </h1>
+
+  
+    <input 
+      type="number" 
+      id="tempInput"
+      placeholder="Enter temperature"
+      class="w-full p-2 border rounded-lg mb-4 focus:outline-none focus:ring-2 focus:ring-blue-400"
+    >
+
+    <div class="flex gap-2 mb-4">
+      <button onclick="toCelsius()" 
+        class="flex-1 bg-blue-500 text-white p-2 rounded-lg hover:bg-blue-600 transition">
+        To °C
+      </button>
+
+      <button onclick="toFahrenheit()" 
+        class="flex-1 bg-indigo-500 text-white p-2 rounded-lg hover:bg-indigo-600 transition">
+        To °F
+      </button>
+    </div>
+
+    <div id="result" class="text-lg font-semibold text-gray-700">
+      Result: —
+    </div>
+
+  </div>
+
+  <script>
+    function toCelsius() {
+      let temp = document.getElementById("tempInput").value;
+      
+      if(temp === "") {
+        document.getElementById("result").innerText = "Please enter value";
+        return;
+      }
+
+      let celsius = (temp - 32) * 5/9;
+      document.getElementById("result").innerText = 
+        "Result: " + celsius.toFixed(2) + " °C";
+    }
+
+    function toFahrenheit() {
+      let temp = document.getElementById("tempInput").value;
+
+      if(temp === "") {
+        document.getElementById("result").innerText = "Please enter value";
+        return;
+      }
+
+      let fahrenheit = (temp * 9/5) + 32;
+      document.getElementById("result").innerText = 
+        "Result: " + fahrenheit.toFixed(2) + " °F";
+    }
+  </script>
+
+</body>
+</html>

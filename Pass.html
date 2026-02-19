@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Password Generator</title>
+
+<style>
+body{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #ece9e6, #ffffff);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+}
+
+.container{
+    background:white;
+    padding:35px 30px;
+    border-radius:15px;
+    width:360px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.15);
+    transition: all 0.3s ease;
+}
+
+.container:hover{
+    transform: translateY(-3px);
+    box-shadow:0 12px 30px rgba(0,0,0,0.2);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:25px;
+    color:#007bff;
+    font-size:24px;
+}
+
+input[type="number"]{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    font-size:16px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    outline:none;
+    transition: all 0.2s ease;
+}
+
+input[type="number"]:focus{
+    border-color:#007bff;
+    box-shadow:0 0 8px rgba(0,123,255,0.2);
+}
+
+.checkbox{
+    margin-bottom:12px;
+    font-size:15px;
+}
+
+.checkbox input{
+    margin-right:8px;
+    accent-color:#007bff;
+    cursor:pointer;
+}
+
+.output{
+    background:#f1f3f6;
+    padding:14px;
+    text-align:center;
+    margin:18px 0;
+    font-weight:bold;
+    word-break:break-all;
+    border-radius:8px;
+    border:1px solid #d1d3d8;
+    color:#333;
+    font-family: 'Courier New', monospace;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    font-size:16px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:600;
+    transition: all 0.2s ease;
+}
+
+button.generate{
+    background:#007bff;
+    color:white;
+    margin-bottom:10px;
+    box-shadow:0 4px 12px rgba(0,123,255,0.3);
+}
+
+button.generate:hover{
+    background:#0056b3;
+    transform: translateY(-2px);
+}
+
+button.reset{
+    background:#dc3545;
+    color:white;
+    box-shadow:0 4px 12px rgba(220,53,69,0.3);
+}
+
+button.reset:hover{
+    background:#a71d2a;
+    transform: translateY(-2px);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🔐 Password Generator</h2>
+
+<label>Password Length:</label>
+<input type="number" id="length" value="12" min="4" max="50">
+
+<div class="checkbox">
+<input type="checkbox" id="upper" checked> Uppercase Letters
+</div>
+
+<div class="checkbox">
+<input type="checkbox" id="numbers" checked> Numbers
+</div>
+
+<div class="checkbox">
+<input type="checkbox" id="special" checked> Special Characters
+</div>
+
+<div class="output" id="result">Your password will appear here</div>
+
+<button class="generate" onclick="generatePassword()">Generate Password</button>
+<button class="reset" onclick="resetPassword()">Reset</button>
+
+</div>
+
+<script>
+function generatePassword(){
+    let length = parseInt(document.getElementById("length").value);
+    let upper = document.getElementById("upper").checked;
+    let numbers = document.getElementById("numbers").checked;
+    let special = document.getElementById("special").checked;
+
+    let chars = "abcdefghijklmnopqrstuvwxyz";
+    if(upper) chars += "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    if(numbers) chars += "0123456789";
+    if(special) chars += "!@#$%^&*()-_+=";
+
+    let password = "";
+    for(let i=0;i<length;i++){
+        password += chars[Math.floor(Math.random()*chars.length)];
+    }
+
+    document.getElementById("result").innerText = password;
+}
+
+function resetPassword(){
+    document.getElementById("length").value=12;
+    document.getElementById("upper").checked=true;
+    document.getElementById("numbers").checked=true;
+    document.getElementById("special").checked=true;
+    document.getElementById("result").innerText="Your password will appear here";
+}
+</script>
+
+</body>
+</html>

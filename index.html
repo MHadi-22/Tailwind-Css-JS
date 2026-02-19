@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-200 flex items-center justify-center min-h-screen font-sans">
+
+    <div class="bg-white p-10 rounded-3xl shadow-2xl w-[420px]">
+
+        <form name="calc">
+            <div class="mb-6">
+                <input type="text" name="display"
+                class="w-full text-right text-6xl p-6 bg-gray-100 text-black rounded-xl outline-none shadow-inner">
+            </div>
+            <div class="grid grid-cols-4 gap-5">
+
+                <input type="button" value="AC" onclick="display.value=''" class="btn operator">
+                <input type="button" value="DE" onclick="display.value=display.value.slice(0,-1)" class="btn operator">
+                <input type="button" value="." onclick="display.value+='.'" class="btn operator">
+                <input type="button" value="/" onclick="display.value+='/'" class="btn operator">
+
+                <input type="button" value="7" onclick="display.value+='7'" class="btn">
+                <input type="button" value="8" onclick="display.value+='8'" class="btn">
+                <input type="button" value="9" onclick="display.value+='9'" class="btn">
+                <input type="button" value="*" onclick="display.value+='*'" class="btn operator">
+
+                <input type="button" value="4" onclick="display.value+='4'" class="btn">
+                <input type="button" value="5" onclick="display.value+='5'" class="btn">
+                <input type="button" value="6" onclick="display.value+='6'" class="btn">
+                <input type="button" value="-" onclick="display.value+='-'" class="btn operator">
+
+                <input type="button" value="1" onclick="display.value+='1'" class="btn">
+                <input type="button" value="2" onclick="display.value+='2'" class="btn">
+                <input type="button" value="3" onclick="display.value+='3'" class="btn">
+                <input type="button" value="+" onclick="display.value+='+'" class="btn operator">
+
+                <input type="button" value="00" onclick="display.value+='00'" class="btn">
+                <input type="button" value="0" onclick="display.value+='0'" class="btn">
+
+                <input type="button" value="=" onclick="display.value=eval(display.value)"
+                class="btn equal col-span-2">
+
+            </div>
+
+        </form>
+    </div>
+
+    <style>
+        .btn{
+            @apply bg-gray-200 text-black text-3xl font-semibold rounded-xl h-24 hover:bg-gray-300 cursor-pointer shadow-md;
+        }
+        .operator{
+            @apply text-blue-600 font-bold;
+        }
+        .equal{
+            @apply bg-green-500 hover:bg-green-600 text-white font-bold text-3xl;
+        }
+    </style>
+
+</body>
+</html>
